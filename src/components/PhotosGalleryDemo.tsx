@@ -1,0 +1,69 @@
+import { useFetch } from '../hooks';
+import type { Photo } from '../types';
+
+const PhotosGalleryDemo = () => {
+  const { data, loading, error, refetch } = useFetch<Photo[]>(
+    'https://jsonplaceholder.typicode.com/photos?_limit=12'
+  );
+
+  return (
+    <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
+      <div className="flex items-center justify-between mb-6">
+        <h3 className="text-2xl font-bold text-gray-800 dark:text-white">
+          Galerie Photos
+        </h3>
+        <button
+          onClick={refetch}
+          disabled={loading}
+          className="px-4 py-2 bg-pink-500 hover:bg-pink-600 disabled:bg-gray-400 text-white rounded-lg font-semibold transition-colors"
+        >
+          🔄 Recharger
+        </button>
+      </div>
+
+      {loading && (
+        <div className="flex items-center justify-center p-12">
+          <div className="animate-spin rounded-full h-16 w-16 border-4 border-pink-500 border-t-transparent"></div>
+        </div>
+      )}
+
+      {error && (
+        <div className="p-6 bg-red-100 dark:bg-red-900/20 rounded-lg">
+          <p className="text-red-600 dark:text-red-500 font-semibold">{error}</p>
+        </div>
+      )}
+
+      {!loading && !error && data && (
+        <div className="space-y-4">
+          <div className="p-4 bg-pink-100 dark:bg-pink-900/20 rounded-lg">
+            <p className="text-pink-700 dark:text-pink-400 font-semibold">
+              📸 {data.length} photos chargées
+            </p>
+          </div>
+
+          <div className="grid grid-cols-3 gap-4">
+            {data.map((photo) => (
+              <div
+                key={photo.id}
+                className="group relative aspect-square bg-gray-100 dark:bg-gray-700 rounded-lg overflow-hidden hover:scale-105 transition-transform"
+              >
+                <img
+                  src={photo.thumbnailUrl}
+                  alt={photo.title}
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/70 transition-colors flex items-center justify-center">
+                  <p className="text-white text-xs text-center p-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                    {photo.title}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default PhotosGalleryDemo;
