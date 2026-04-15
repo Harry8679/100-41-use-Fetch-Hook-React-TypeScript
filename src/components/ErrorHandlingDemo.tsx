@@ -1,9 +1,13 @@
 import { useState } from 'react';
 import { useFetch } from '../hooks';
 
+interface ApiResponse {
+  [key: string]: unknown;
+}
+
 const ErrorHandlingDemo = () => {
   const [url, setUrl] = useState('https://jsonplaceholder.typicode.com/users/1');
-  const { data, loading, error, refetch } = useFetch<unknown>(url);
+  const { data, loading, error, refetch } = useFetch<ApiResponse>(url);
 
   const testUrls = [
     { label: 'URL Valide', url: 'https://jsonplaceholder.typicode.com/users/1' },
