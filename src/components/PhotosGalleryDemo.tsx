@@ -51,7 +51,7 @@ const PhotosGalleryDemo = () => {
             {data.map((photo) => (
               <div
                 key={photo.id}
-                className="group relative aspect-square bg-gradient-to-br from-pink-100 to-purple-100 dark:from-pink-900/20 dark:to-purple-900/20 rounded-lg overflow-hidden hover:scale-105 transition-transform"
+                className="group relative aspect-square bg-linear-to-br from-pink-100 to-purple-100 dark:from-pink-900/20 dark:to-purple-900/20 rounded-lg overflow-hidden hover:scale-105 transition-transform"
               >
                 {!imageErrors.has(photo.id) ? (
                   <>
