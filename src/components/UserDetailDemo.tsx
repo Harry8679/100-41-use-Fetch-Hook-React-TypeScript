@@ -54,7 +54,7 @@ const UserDetailDemo = () => {
       {!loading && !error && data && (
         <div className="space-y-4">
           {/* User Header */}
-          <div className="p-6 bg-gradient-to-br from-blue-100 to-purple-100 dark:from-blue-900/20 dark:to-purple-900/20 rounded-xl text-center">
+          <div className="p-6 bg-linear-to-br from-blue-100 to-purple-100 dark:from-blue-900/20 dark:to-purple-900/20 rounded-xl text-center">
             <div className="w-24 h-24 bg-blue-500 rounded-full mx-auto mb-4 flex items-center justify-center text-white text-4xl font-bold">
               {data.name.charAt(0)}
             </div>
